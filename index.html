@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ariana's Cash Flow Statement Quest</title>
+  <style>
+    :root{
+      --bg:#eef7ff;--card:#ffffff;--text:#102033;--muted:#5e7289;--blue:#2878ff;--darkblue:#1846a3;--mint:#b8f5db;--mint2:#56d9a2;--yellow:#ffd76a;--red:#ff7b7b;--shadow:0 18px 50px rgba(23,67,125,.16);--radius:24px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(135deg,#e9f5ff 0%,#f7fbff 55%,#eafff6 100%);color:var(--text);min-height:100vh}
+    .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+    aside{background:linear-gradient(180deg,var(--blue),var(--darkblue));color:white;padding:28px 22px;position:sticky;top:0;height:100vh}
+    .brand{font-weight:900;font-size:1.35rem;line-height:1.15;margin-bottom:8px}.by{opacity:.9;font-size:.95rem}.xp{margin-top:26px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:16px}.xp strong{font-size:1.8rem}.nav{margin-top:24px;display:grid;gap:10px}.nav span{display:flex;gap:10px;align-items:center;border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.12);font-size:.95rem}.nav span.active{background:white;color:var(--darkblue);font-weight:800}
+    main{padding:34px;display:flex;align-items:center;justify-content:center}.screen{display:none;width:min(980px,100%)}.screen.active{display:block}.hero{background:linear-gradient(135deg,#1f75ff,#5ee0ad);color:white;border-radius:32px;padding:42px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"$";position:absolute;right:36px;bottom:-40px;font-size:12rem;font-weight:900;opacity:.13}.hero h1{font-size:clamp(2.2rem,5vw,4.6rem);line-height:.95;margin:0 0 14px}.hero p{font-size:1.15rem;max-width:680px;line-height:1.55}.btn{border:0;border-radius:16px;padding:14px 20px;font-weight:850;font-size:1rem;cursor:pointer;transition:.2s;box-shadow:0 10px 22px rgba(0,0,0,.1)}.btn:hover{transform:translateY(-1px)}.primary{background:var(--yellow);color:#17223a}.secondary{background:#e8f2ff;color:var(--darkblue)}.ghost{background:white;color:var(--blue)}.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.card{background:rgba(255,255,255,.92);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);border:1px solid rgba(40,120,255,.08)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card h2,.card h3{margin-top:0}.pill{display:inline-block;background:#e9f3ff;color:var(--darkblue);padding:8px 12px;border-radius:999px;font-weight:800;font-size:.88rem}.takeaways li{margin:10px 0}.progress{height:12px;border-radius:999px;background:#dbe9fb;overflow:hidden;margin:18px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--mint2));transition:.3s}.lesson-text{font-size:1.05rem;line-height:1.55}.money-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{padding:16px;border-radius:18px;background:#f3f8ff;border:1px solid #deedff}.mini strong{display:block;font-size:1.1rem;margin-bottom:6px}.activity-items{display:grid;gap:12px}.activity-item{display:grid;grid-template-columns:1fr 180px;gap:12px;align-items:center;background:#f7fbff;border:1px solid #dcecff;border-radius:18px;padding:14px}.activity-item select,.input{width:100%;border:1px solid #c8dcf3;border-radius:12px;padding:11px;font-size:1rem;background:white}.feedback{margin-top:16px;border-radius:18px;padding:16px;font-weight:750;display:none}.good{background:#dcffef;color:#0b6a42}.bad{background:#ffe8e8;color:#912727}.quiz-option{display:block;width:100%;text-align:left;margin:10px 0;background:#eafff6;border:2px solid transparent;border-radius:16px;padding:14px 16px;cursor:pointer;font-weight:700}.quiz-option:hover{border-color:var(--mint2)}.quiz-option.correct{background:#d8ffec;border-color:#35c987}.quiz-option.wrong{background:#ffe3e3;border-color:#ff7474}.small{color:var(--muted);font-size:.95rem}.sources{font-size:.78rem;color:#6d7f91;margin-top:20px}.score-big{font-size:4rem;font-weight:950;color:var(--blue);margin:8px 0}.reflection{background:#fff9e8;border:1px solid #ffe3a0;border-radius:18px;padding:18px;line-height:1.55}
+    @media(max-width:820px){.app{display:block}aside{position:relative;height:auto}.nav{grid-template-columns:repeat(2,1fr)}main{padding:18px}.hero{padding:28px}.grid,.money-grid{grid-template-columns:1fr}.activity-item{grid-template-columns:1fr}.card{padding:20px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">Cash Flow Statement Quest</div>
+    <div class="by">Created by Ariana</div>
+    <div class="xp"><div class="small" style="color:white;opacity:.85">XP Points</div><strong id="xp">0</strong></div>
+    <div class="nav" id="nav">
+      <span class="active">🏁 Intro</span><span>📘 Lesson</span><span>🎮 Activity</span><span>🧠 Quiz</span><span>🏆 Results</span>
+    </div>
+  </aside>
+  <main>
+    <section class="screen active" id="intro">
+      <div class="hero">
+        <span class="pill">Personal Finance Mini App</span>
+        <h1>Cash Flow Statement</h1>
+        <p>A cash flow statement shows where money came from and where it went. It matters because a person or business can look successful on paper but still run out of cash to pay bills.</p>
+        <p><strong>Goal:</strong> Learn the three cash flow sections, practice sorting cash moves, and prove your understanding in a short quiz.</p>
+        <div class="row"><button class="btn primary" onclick="go(1)">Start</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="lesson">
+      <div class="card">
+        <span class="pill">Lesson</span>
+        <h2>Follow the Money</h2>
+        <div class="progress"><div class="bar" style="width:35%"></div></div>
+        <div class="grid lesson-text">
+          <div class="mini"><strong>What is it?</strong>A cash flow statement is a report that tracks cash coming in and cash going out during a time period.</div>
+          <div class="mini"><strong>Why it matters</strong>Cash pays for real things: rent, supplies, loans, salaries, and emergencies. Profit is nice, but cash keeps things running.</div>
+          <div class="mini"><strong>How it works</strong>It groups cash into three sections: operating, investing, and financing activities.</div>
+          <div class="mini"><strong>Real-life example</strong>A school snack shop earns cash from selling snacks, spends cash on a new fridge, and borrows money to expand.</div>
+        </div>
+        <h3>The 3 Cash Flow Buckets</h3>
+        <div class="money-grid lesson-text">
+          <div class="mini"><strong>1. Operating</strong>Cash from normal daily business, like selling products or paying suppliers.</div>
+          <div class="mini"><strong>2. Investing</strong>Cash used to buy or sell long-term assets, like equipment, buildings, or investments.</div>
+          <div class="mini"><strong>3. Financing</strong>Cash from borrowing, repaying loans, issuing stock, or paying owners.</div>
+        </div>
+        <h3>Common mistake</h3>
+        <p class="lesson-text">Thinking <strong>profit</strong> and <strong>cash flow</strong> are the same. Profit is income minus expenses in accounting. Cash flow is the real movement of money in and out.</p>
+        <h3>Key takeaways</h3>
+        <ul class="takeaways lesson-text">
+          <li>Cash flow means money moving in and out.</li>
+          <li>The three sections are operating, investing, and financing.</li>
+          <li>Positive cash flow means more cash came in than went out.</li>
+          <li>Negative investing cash flow can be okay if the business is buying useful long-term assets.</li>
+          <li>A business can be profitable but still have cash problems.</li>
+        </ul>
+        <div class="sources">Accuracy checked with SEC/Investor.gov, Harvard Business School Online, and CFPB cash flow education resources.</div>
+        <div class="row"><button class="btn secondary" onclick="go(0)">Back</button><button class="btn primary" onclick="addXP(20);go(2)">Try Activity</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="activity">
+      <div class="card">
+        <span class="pill">Interactive Activity</span>
+        <h2>Sort the Cash Moves</h2>
+        <p class="lesson-text">Choose the correct section for each cash move.</p>
+        <div class="activity-items" id="activityItems"></div>
+        <div class="row"><button class="btn primary" onclick="checkActivity()">Check Answers</button><button class="btn secondary" onclick="resetActivity()">Reset</button></div>
+        <div id="activityFeedback" class="feedback"></div>
+        <div class="row"><button class="btn secondary" onclick="go(1)">Back to Lesson</button><button class="btn primary" onclick="startQuiz()">Start Quiz</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="quiz">
+      <div class="card">
+        <span class="pill">Quiz</span>
+        <h2 id="qTitle">Question</h2>
+        <div class="progress"><div class="bar" id="quizBar"></div></div>
+        <p id="qText" class="lesson-text"></p>
+        <div id="options"></div>
+        <div id="quizFeedback" class="feedback"></div>
+        <div class="row"><button class="btn primary" id="nextBtn" onclick="nextQuestion()" style="display:none">Next</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="results">
+      <div class="card">
+        <span class="pill">Results</span>
+        <h2>Cash Flow Champion!</h2>
+        <div class="score-big" id="scoreText">0/10</div>
+        <p class="lesson-text" id="resultMsg"></p>
+        <h3>Submission Reflection</h3>
+        <div class="reflection">I improved the AI version by making the lesson shorter, using simpler words, and adding a sorting activity so it feels like a mini learning game instead of a textbook. I also checked that the three cash flow sections were accurate. The hardest part was explaining how a business can make profit but still have cash flow problems, because those ideas sound similar at first.</div>
+        <div class="row"><button class="btn primary" onclick="retry()">Retry Quiz</button><button class="btn secondary" onclick="go(0)">Restart App</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  let screenIndex=0, xp=0, current=0, score=0, answered=false;
+  const screens=["intro","lesson","activity","quiz","results"];
+  const nav=document.querySelectorAll('#nav span');
+  function go(i){screenIndex=i;document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(screens[i]).classList.add('active');nav.forEach((n,idx)=>n.classList.toggle('active',idx===i));window.scrollTo(0,0)}
+  function addXP(points){xp+=points;document.getElementById('xp').textContent=xp}
+  const activity=[
+    ['Cash received from selling hoodies','Operating'],['Cash paid to buy a delivery bike','Investing'],['Cash received from a bank loan','Financing'],['Cash paid to workers','Operating'],['Cash paid to repay part of a loan','Financing']
+  ];
+  function renderActivity(){document.getElementById('activityItems').innerHTML=activity.map((a,i)=>`<div class="activity-item"><strong>${a[0]}</strong><select id="act${i}"><option value="">Choose...</option><option>Operating</option><option>Investing</option><option>Financing</option></select></div>`).join('')}
+  function checkActivity(){let correct=0;activity.forEach((a,i)=>{if(document.getElementById('act'+i).value===a[1]) correct++});const fb=document.getElementById('activityFeedback');fb.style.display='block';fb.className='feedback '+(correct===activity.length?'good':'bad');fb.textContent=correct===activity.length?`Perfect! ${correct}/5 sorted correctly. +30 XP`:`You got ${correct}/5. Hint: daily business = operating, long-term assets = investing, loans/owners = financing.`;if(correct===activity.length){addXP(30)}}
+  function resetActivity(){renderActivity();document.getElementById('activityFeedback').style.display='none'}
+  renderActivity();
+  const questions=[
+    {q:'What does a cash flow statement show?',o:['Only profit','Cash coming in and going out','Only sales','How much tax a business pays'],a:1,e:'It tracks the real movement of cash in and out during a time period.'},
+    {q:'Which section includes cash from selling products or services?',o:['Operating','Investing','Financing','Saving'],a:0,e:'Operating activities are normal day-to-day business activities.'},
+    {q:'Buying a new machine for a business usually belongs in which section?',o:['Operating','Investing','Financing','Revenue'],a:1,e:'Buying long-term assets, like equipment, is an investing activity.'},
+    {q:'Borrowing money from a bank is usually what type of cash flow?',o:['Operating','Investing','Financing','Expense only'],a:2,e:'Loans and owner funding are financing activities.'},
+    {q:'Why can profit and cash flow be different?',o:['They are always exactly the same','Profit is accounting income; cash flow is actual cash movement','Cash flow ignores money','Profit only means coins'],a:1,e:'Profit follows accounting rules, while cash flow follows actual cash in and out.'},
+    {q:'If more cash came in than went out, the cash flow is...',o:['Negative','Positive','Missing','Always bad'],a:1,e:'Positive cash flow means cash increased during the period.'},
+    {q:'Which is a common cash flow mistake?',o:['Checking where money went','Confusing profit with cash','Separating activities','Tracking cash'],a:1,e:'A business can show profit but still not have enough cash available.'},
+    {q:'Repaying a loan is usually listed under...',o:['Operating','Investing','Financing','Inventory'],a:2,e:'Loan payments are connected to how the business is funded.'},
+    {q:'Negative investing cash flow can sometimes mean...',o:['The business is buying long-term assets for the future','The business made no sales ever','The quiz is broken','Cash does not matter'],a:0,e:'Spending cash on useful assets may help the business grow later.'},
+    {q:'What is the best reason to read a cash flow statement?',o:['To see if cash is available to pay real bills','To replace every other financial report','To memorize vocabulary only','To hide expenses'],a:0,e:'Cash flow helps people understand whether there is enough cash to keep going.'}
+  ];
+  function startQuiz(){current=0;score=0;answered=false;go(3);showQ()}
+  function showQ(){answered=false;document.getElementById('nextBtn').style.display='none';document.getElementById('quizFeedback').style.display='none';let q=questions[current];document.getElementById('qTitle').textContent=`Question ${current+1} of ${questions.length}`;document.getElementById('qText').textContent=q.q;document.getElementById('quizBar').style.width=`${(current/questions.length)*100}%`;document.getElementById('options').innerHTML=q.o.map((opt,i)=>`<button class="quiz-option" onclick="choose(${i},this)">${opt}</button>`).join('')}
+  function choose(i,btn){if(answered)return;answered=true;let q=questions[current];document.querySelectorAll('.quiz-option').forEach((b,idx)=>{if(idx===q.a)b.classList.add('correct'); if(idx===i&&idx!==q.a)b.classList.add('wrong')});if(i===q.a){score++;addXP(10)}const fb=document.getElementById('quizFeedback');fb.style.display='block';fb.className='feedback '+(i===q.a?'good':'bad');fb.textContent=(i===q.a?'Correct! ':'Not quite. ')+q.e;document.getElementById('nextBtn').style.display='inline-block'}
+  function nextQuestion(){current++;if(current<questions.length){showQ()}else{showResults()}}
+  function showResults(){go(4);let pct=Math.round((score/questions.length)*100);document.getElementById('scoreText').textContent=`${score}/${questions.length} (${pct}%)`;document.getElementById('resultMsg').textContent=pct>=80?'Great job! You understand how cash moves through operating, investing, and financing activities.':pct>=60?'Good effort! Review the three cash flow buckets and try again for a higher score.':'Keep practicing! Focus on the difference between operating, investing, and financing cash flow.'}
+  function retry(){startQuiz()}
+</script>
+</body>
+</html>
